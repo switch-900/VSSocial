@@ -1,0 +1,91 @@
+{
+  "name": "social-post-helper",
+  "displayName": "Social Post Helper",
+  "description": "Generates a high-quality prompt for social posts from repo context, then hands it off to GitHub Copilot Chat. Stores final posts into a markdown log.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:socialPostHelper.createPrompt",
+    "onCommand:socialPostHelper.createPromptFromGitHub",
+    "onCommand:socialPostHelper.openCopilotChat",
+    "onCommand:socialPostHelper.appendPost",
+    "onCommand:socialPostHelper.editPromptGuide",
+    "onCommand:socialPostHelper.addDevNote",
+    "onCommand:socialPostHelper.connectGitHub",
+    "onCommand:socialPostHelper.pickGitHubRepo",
+    "onView:socialPostHelperView"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "socialPostHelper.createPrompt",
+        "title": "Social Post: Create Prompt"
+      },
+      {
+        "command": "socialPostHelper.createPromptFromGitHub",
+        "title": "Social Post: Create Prompt from GitHub Repo"
+      },
+      {
+        "command": "socialPostHelper.openCopilotChat",
+        "title": "Social Post: Open Copilot Chat"
+      },
+      {
+        "command": "socialPostHelper.appendPost",
+        "title": "Social Post: Append Final Post to Log"
+      },
+      {
+        "command": "socialPostHelper.editPromptGuide",
+        "title": "Social Post: Edit Prompt Guide"
+      },
+      {
+        "command": "socialPostHelper.addDevNote",
+        "title": "Social Post: Add Dev Note"
+      },
+      {
+        "command": "socialPostHelper.connectGitHub",
+        "title": "Social Post: Connect GitHub Repo"
+      },
+      {
+        "command": "socialPostHelper.pickGitHubRepo",
+        "title": "Social Post: Pick GitHub Repo"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "socialPostHelperContainer",
+          "title": "Social Post Helper",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "socialPostHelperContainer": [
+        {
+          "id": "socialPostHelperView",
+          "name": "Social Post Helper",
+          "icon": "media/icon.svg"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "package": "vsce package --allow-missing-repository",
+    "lint": "node -e \"console.log('No lint configured (intentionally).')\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.6.3",
+    "@vscode/vsce": "^3.7.1"
+  }
+}

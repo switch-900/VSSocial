@@ -1,0 +1,16 @@
+{
+  "defaultPlatform": "X",
+  "defaultTone": "Builder / hype",
+  "commitsCount": 5,
+  "includeDiffStat": true,
+  "includeDiffText": false,
+  "includeReadmeSummary": true,
+  "includeNotes": true,
+  "useGitHubContext": "auto",
+  "github": {
+    "repo": "owner/name",
+    "branch": "main",
+    "baseRefForCompare": "auto",
+    "compareFrom": ""
+  }
+}
